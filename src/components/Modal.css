@@ -1,0 +1,104 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-box {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 320px;
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Top border colors */
+.modal-box.success {
+  border-top: 5px solid #28a745;
+}
+
+.modal-box.error {
+  border-top: 5px solid #dc3545;
+}
+
+.modal-box.confirm {
+  border-top: 5px solid #ffc107;
+}
+
+/* Message text */
+.modal-box p {
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+
+/* Button container */
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Default OK button */
+.btn-ok {
+  padding: 8px 18px;
+  border: none;
+  background: #7b68ee;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-ok:hover {
+  background: #6a5acd;
+}
+
+/* YES button */
+.btn-yes {
+  padding: 8px 18px;
+  border: none;
+  background: #dc3545;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-yes:hover {
+  background: #c82333;
+}
+
+/* NO button */
+.btn-no {
+  padding: 8px 18px;
+  border: none;
+  background: #6c757d;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-no:hover {
+  background: #5a6268;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}

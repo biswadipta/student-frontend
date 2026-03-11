@@ -1,70 +1,106 @@
-# Getting Started with Create React App
+# Student Management Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A simple React application that serves as the frontend for a student management system. The UI allows an administrator to log in and perform CRUD operations on student records (create, read, update, delete) via a REST API.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🚀 Features
 
-### `npm start`
+- Admin **login/logout** with token stored in `localStorage`
+- Dashboard to **view all students** in a table
+- Form for **adding and editing** student entries
+- **Delete** students with confirmation modal
+- Reusable modal component for messages and confirmations
+- API helper with authorization interceptor
+- Basic unit tests for login and dashboard components
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠️ Technologies
 
-### `npm test`
+- React (Create React App)
+- Axios for HTTP requests
+- CSS Modules/styles for component-specific styling
+- Jest & React Testing Library for tests
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
 
-### `npm run build`
+## 📁 Project Structure
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+├─ api.js                # Axios instance with auth interceptor
+├─ App.js                # Root component with routing logic
+├─ components/
+│  └─ Modal.js           # Reusable modal dialog
+├─ pages/
+│  ├─ Login.js           # Login form component
+│  └─ Dashboard.js       # Student CRUD dashboard
+├─ services/
+│  ├─ authService.js     # Login/logout API calls
+│  └─ studentService.js  # CRUD API calls for students
+└─ (styles & tests...)   # CSS and test files alongside components
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## ⚙️ Getting Started
 
-### `npm run eject`
+### Prerequisites
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Node.js 14+ / npm 6+
+- A running backend API on `http://127.0.0.1:8000/api` (adjust `baseURL` in `src/api.js` if needed)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Installation
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm install
+```
 
-## Learn More
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Running Locally
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+npm start
+```
 
-### Code Splitting
+Open [http://localhost:3000](http://localhost:3000) in your browser. The app will reload on code changes.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-### Analyzing the Bundle Size
+### Running Tests
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+npm test
+```
 
-### Making a Progressive Web App
+Jest will launch in watch mode and run the included component tests.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+### Building for Production
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+npm run build
+```
 
-### Deployment
+Generates an optimized production bundle in the `build/` directory. Deploy that folder to your preferred static host.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-### `npm run build` fails to minify
+## 🔧 Configuration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The only configuration currently is the API base URL, which is defined in `src/api.js`:
+
+```js
+const api = axios.create({
+  baseURL: "http://127.0.0.1:8000/api",
+  headers: { "Content-Type": "application/json" },
+});
+```
+
+Change this value or manage it with environment variables as needed.
+
+
+## 📝 Notes
+
+- Authentication token is attached automatically to every request via an Axios interceptor.
+- Student data is fetched when the dashboard mounts and after each mutation.
+- Error handling is rudimentary; failure messages display in the modal component.
+
+

@@ -1,0 +1,158 @@
+/* =============================== */
+/*         DASHBOARD LAYOUT        */
+/* =============================== */
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================== */
+/*            HEADER               */
+/* =============================== */
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #6f42c1;
+  font-weight: 600;
+}
+
+/* Logout Button */
+.container > div button {
+  background-color: #e74a3b;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.container > div button:hover {
+  background: #5936a2;
+}
+
+/* =============================== */
+/*              FORM               */
+/* =============================== */
+
+form {
+  display: flex;
+  flex-direction: column;   /* ONE BELOW ANOTHER */
+  gap: 15px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f8f9fc;
+  border-radius: 12px;
+}
+
+form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+form input:focus {
+  border-color: #6f42c1;
+  outline: none;
+  box-shadow: 0 0 6px rgba(111, 66, 193, 0.3);
+}
+
+form button {
+  background: #6f42c1;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #5936a2;
+}
+
+/* =============================== */
+/*              TABLE              */
+/* =============================== */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Purple Header */
+thead {
+  background-color: #6f42c1;
+  color: white;
+}
+
+thead th {
+  padding: 14px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Table Body */
+tbody td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+/* Light alternate ROW shading (clean look) */
+tbody tr:nth-child(even) {
+  background-color: #f4f2fb;
+}
+
+/* Hover effect */
+tbody tr:hover {
+  background-color: #e9e6f7;
+  transition: 0.2s;
+}
+
+/* =============================== */
+/*         ACTION BUTTONS          */
+/* =============================== */
+
+tbody button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  margin: 0 4px;
+  transition: 0.3s;
+}
+
+/* Edit */
+tbody button:first-child {
+  background-color: #17a2b8;
+  color: white;
+}
+
+tbody button:first-child:hover {
+  background-color: #138496;
+}
+
+/* Delete */
+tbody button:last-child {
+  background-color: #e74a3b;
+  color: white;
+}
+
+tbody button:last-child:hover {
+  background-color: #c0392b;
+}

@@ -1,38 +1,360 @@
-.App {
-  text-align: center;
+/* ============================= */
+/*            RESET              */
+/* ============================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
+/* ============================= */
+/*             BODY              */
+/* ============================= */
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #4e73df, #1cc88a);
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+/* ============================= */
+/*        MAIN CONTAINER         */
+/* ============================= */
+
+.App {
+  padding: 40px 20px;
+}
+
+.container {
+  background: #ffffff;
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================= */
+/*            HEADER             */
+/* ============================= */
+
+h1,
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* ============================= */
+/*           BUTTONS             */
+/* ============================= */
+
+button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #4e73df;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-primary:hover {
+  background-color: #2e59d9;
 }
 
-@keyframes App-logo-spin {
+.btn-danger {
+  background-color: #e74a3b;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+.btn-success {
+  background-color: #1cc88a;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #17a673;
+}
+
+/* ============================= */
+/*             FORM              */
+/* ============================= */
+
+form {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column; /* stack one below another */
+  gap: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #6f42c1;
+  outline: none;
+  box-shadow: 0 0 5px rgba(111, 66, 193, 0.5);
+}
+
+/* ============================= */
+/*             TABLE             */
+/* ============================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Purple Header */
+thead {
+  background-color: #6f42c1;
+  color: white;
+}
+
+thead th {
+  padding: 14px 15px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* Table Cells */
+th,
+td {
+  padding: 12px 15px;
+  text-align: center;
+}
+
+/* Alternate COLUMN shading */
+tbody td:nth-child(even) {
+  background-color: #f3f0fa; /* light purple */
+}
+
+tbody td:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+/* Row border */
+tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: 0.2s;
+}
+
+/* Hover Effect */
+tbody tr:hover td {
+  background-color: #e9ecef !important;
+}
+
+/* ============================= */
+/*            MODAL              */
+/* ============================= */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.2s ease-in-out;
+  z-index: 1000;
+}
+
+.modal {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.25s ease-in-out;
+}
+
+.modal p {
+  font-size: 16px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ============================= */
+/*          ANIMATIONS           */
+/* ============================= */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
   from {
-    transform: rotate(0deg);
+    transform: translateY(20px);
+    opacity: 0;
   }
   to {
-    transform: rotate(360deg);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ============================= */
+/*           LOGIN PAGE          */
+/* ============================= */
+
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #1a56db;
+}
+
+.login-card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  width: 320px;
+  text-align: center;
+}
+
+.login-title {
+  color: #555;
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: #f2f2f2;
+  border-radius: 25px;
+  padding: 12px 15px;
+  margin-bottom: 15px;
+}
+
+.input-group span {
+  color: #999;
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.input-group input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  color: #333;
+  font-size: 15px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 25px;
+  margin-left: 5px;
+}
+
+.remember-me input {
+  margin-right: 8px;
+  accent-color: #fca048;
+  transform: scale(1.2);
+}
+
+.login-btn {
+  background: linear-gradient(to right, #fbb05b, #f3627d);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 14px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(243, 98, 125, 0.4);
+  transition: 0.2s;
+}
+
+.login-btn:hover {
+  opacity: 0.9;
+}
+
+.register-btn {
+  background: transparent;
+  color: #f3627d;
+  border: 2px solid #f3627d;
+  border-radius: 25px;
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  background: #f3627d;
+  color: white;
+  box-shadow: 0 4px 10px rgba(243, 98, 125, 0.4);
+}
+
+.forgot-password {
+  color: #aaa;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  color: #888;
+}
+
+/* ============================= */
+/*          RESPONSIVE           */
+/* ============================= */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  table {
+    font-size: 14px;
+  }
+
+  button {
+    padding: 8px 12px;
   }
 }
